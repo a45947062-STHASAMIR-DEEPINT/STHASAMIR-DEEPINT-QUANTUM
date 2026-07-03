@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STHASAMIR DEEPINT | Quantum Timing Theories & Macro Matrix</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://unpkg.com/three"></script>
+    <script src="https://unpkg.com/globe.gl"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            cyan: '#00d2ff',
+                            emerald: '#00E599',
+                            dark: '#020408',
+                            panel: 'rgba(6, 11, 23, 0.75)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                        display: ['Syncopate', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Syncopate:wght@400;700&family=Fira+Code:wght@400;600&display=swap');
+        
+        body {
+            background-color: #020408;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* ============ PREMIUM MULTICOLOR BORDER ANIMATION ============ */
+
+        .node-premium {
+            position: relative;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .node-premium::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: inherit;
+            background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.8), rgba(168, 85, 247, 0.8), rgba(16, 185, 129, 0.8), rgba(249, 115, 22, 0.8), rgba(56, 189, 248, 0.8));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderRotate 3s linear infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .node-premium::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 40%), radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.08), transparent 30%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .node-premium .card-content,
+        .node-premium > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes borderRotate {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes borderGradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes borderRotate {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============ PREMIUM HOVER GLOW ============ */
+        @keyframes premiumCardGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 210, 255, 0.1), 0 0 40px rgba(0, 229, 153, 0.05); }
+            50% { box-shadow: 0 0 40px rgba(0, 210, 255, 0.3), 0 0 80px rgba(0, 229, 153, 0.15), 0 20px 60px rgba(0, 210, 255, 0.2); }
+        }
+
+        @keyframes shimmerEffect {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .shimmer-border {
+            background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.5), transparent);
+            background-size: 1000px 100%;
+            animation: shimmerEffect 3s infinite;
+        }
+
+        /* ============ ENHANCED CARD SHADOWS ============ */
+        .card-shadow-premium {
+            box-shadow: 
+                0 0 20px rgba(0, 210, 255, 0.2),
+                0 0 40px rgba(0, 229, 153, 0.1),
+                0 10px 30px rgba(0, 0, 0, 0.4),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+        }
+
+        .card-shadow-premium:hover {
+            box-shadow: 
+                0 0 40px rgba(0, 210, 255, 0.4),
+                0 0 80px rgba(0, 229, 153, 0.3),
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Shining Glass Panels */
+        .glass-panel {
+            background: var(--tw-colors-brand-panel);
+            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .shining-border {
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.1), inset 0 0 10px rgba(0, 229, 153, 0.05);
+        }
+
+        .shining-border:hover {
+            border: 1px solid rgba(0, 210, 255, 0.6);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.3), inset 0 0 15px rgba(0, 229, 153, 0.15);
+        }
+
+        /* ============ PREMIUM CARD VARIANTS ============ */
+        .premium-card-base {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(12px);
+            background: rgba(10, 15, 25, 0.5);
+        }
+
+        .premium-card-base::before {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: 15px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 229, 153, 0.3), rgba(0, 210, 255, 0.3), rgba(139, 92, 246, 0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .premium-card-base:hover::before {
+            opacity: 1;
+        }
+
+        .premium-card-base:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 0 30px rgba(0, 210, 255, 0.25),
+                0 0 60px rgba(0, 229, 153, 0.15),
+                0 20px 40px rgba(0, 210, 255, 0.2),
+                inset 0 0 20px rgba(0, 210, 255, 0.1);
+        }
+
+        /* Color-specific card borders */
+        .card-cyan {
+            border: 1px solid rgba(0, 210, 255, 0.25);
+        }
+        .card-cyan:hover {
+            border-color: rgba(0, 210, 255, 0.8);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.4), inset 0 0 20px rgba(0, 210, 255, 0.1);
+        }
+
+        .card-emerald {
+            border: 1px solid rgba(0, 229, 153, 0.25);
+        }
+        .card-emerald:hover {
+            border-color: rgba(0, 229, 153, 0.8);
+            box-shadow: 0 0 40px rgba(0, 229, 153, 0.4), inset 0 0 20px rgba(0, 229, 153, 0.1);
+        }
+
+        .card-purple {
+            border: 1px solid rgba(139, 92, 246, 0.25);
+        }
+        .card-purple:hover {
+            border-color: rgba(139, 92, 246, 0.8);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.4), inset 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+
+        .card-orange {
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .card-orange:hover {
+            border-color: rgba(245, 158, 11, 0.8);
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.4), inset 0 0 20px rgba(245, 158, 11, 0.1);
+        }
+
+        .card-blue {
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+        .card-blue:hover {
+            border-color: rgba(59, 130, 246, 0.8);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.4), inset 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        /* ============ SHARP CARD DESIGN ============ */
+        .sharp-card {
+            border-radius: 12px;
+            border: 1.5px solid;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sharp-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .sharp-card:hover::after {
+            opacity: 1;
+        }
+
+        /* ============ ICON BADGE PREMIUM ============ */
+        .icon-badge-premium {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, rgba(0, 229, 153, 0.15), rgba(0, 210, 255, 0.15));
+            border: 1.5px solid;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .icon-badge-premium:hover {
+            transform: scale(1.15) rotateY(10deg);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.5);
+        }
+
+        .premium-text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(135deg, #00E599, #00d2ff, #3b82f6);
+        }
+
+        /* Fixed Kinetic Parallax Background Elements */
+        #kinetic-parallax-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .instrument-compass {
+            position: absolute;
+            top: 15%;
+            right: -25vw;
+            width: 70vw;
+            height: 70vw;
+            border: 3px dashed rgba(0, 210, 255, 0.04);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-origin: center center;
+            will-change: transform;
+        }
+        
+        .instrument-compass::before {
+            content: '';
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            border: 1px solid rgba(0, 229, 153, 0.03);
+            border-radius: 50%;
+        }
+
+        .instrument-telescope {
+            position: absolute;
+            bottom: -5%;
+            left: -15vw;
+            width: 50vw;
+            height: 50vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .lens-segment {
+            position: absolute;
+            width: 45%;
+            height: 90%;
+            border: 2px solid rgba(255, 255, 255, 0.04);
+            background: radial-gradient(circle, rgba(0,210,255,0.01) 0%, transparent 80%);
+            transition: transform 0.05s ease-out;
+            will-change: transform;
+        }
+
+        /* Globe Tooltip Layout Customizations */
+        .scene-tooltip {
+            background: rgba(4, 8, 16, 0.95) !important;
+            border: 1px solid rgba(0, 210, 255, 0.3) !important;
+            border-radius: 16px !important;
+            padding: 20px !important;
+            backdrop-filter: blur(16px) !important;
+            color: #fff !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9) !important;
+            cursor: grab;
+        }
+        
+        .scene-tooltip:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-cyan selection:text-black">
+
+    <div id="kinetic-parallax-container">
+        <div id="scrolling-compass" class="instrument-compass">
+            <i class="fa-solid fa-compass-drafting text-[30vw] rgba(0,210,255,0.02) text-slate-800/10 opacity-[0.2]"></i>
+            <div class="absolute inset-0 flex items-center justify-center font-mono text-[10px] text-brand-cyan/20 tracking-[1em] uppercase">
+                <span class="absolute transform -translate-y-[32vw]">N</span>
+                <span class="absolute transform translate-x-[32vw]">E</span>
+                <span class="absolute transform translate-y-[32vw]">S</span>
+                <span class="absolute transform -translate-x-[32vw]">W</span>
+            </div>
+        </div>
+
+        <div class="instrument-telescope">
+            <div id="telescope-lens-L" class="lens-segment rounded-l-full left-0 border-r-0"></div>
+            <div id="telescope-lens-R" class="lens-segment rounded-r-full right-0 border-l-0"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-24 h-24 rounded-full border border-brand-emerald/10 flex items-center justify-center animate-spin" style="animation-duration: 20s;">
+                    <i class="fa-solid fa-circle-notch text-brand-emerald/10 text-5xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#020408]/85 to-[#020408]"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 glass-panel border-b border-white/5 px-8 py-4 flex justify-between items-center">
+        <div class="font-display font-bold text-lg tracking-tighter cursor-pointer">
+            STHASAMIR <span class="premium-text-gradient">DEEPINT</span>
+        </div>
+        <div class="hidden md:flex gap-6 text-xs font-mono tracking-widest uppercase text-slate-400">
+            <a href="#tools" class="hover:text-brand-cyan transition-colors">// Tools</a>
+            <a href="#fibonacci" class="hover:text-brand-cyan transition-colors">// Fibonacci</a>
+            <a href="#terminal" class="hover:text-brand-cyan transition-colors">// Terminal</a>
+            <a href="#indicators" class="hover:text-brand-cyan transition-colors">// Indicators</a>
+            <a href="#heatmap-section" class="hover:text-brand-cyan transition-colors">// Heatmap</a>
+            <a href="#economy-matrix" class="hover:text-brand-cyan transition-colors">// Macro Map</a>
+        </div>
+    </nav>
+
+    <section class="min-h-[85vh] flex flex-col justify-center items-center text-center px-4 pt-24">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-brand-cyan/30 text-brand-cyan text-[10px] uppercase tracking-widest mb-6 shining-border">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span> Quantum Price-Time Synchronization Engine
+        </div>
+        <h1 class="text-4xl md:text-7xl lg:text-8xl font-black font-display tracking-tight uppercase leading-none mb-6">
+            Command Global<br>
+            <span class="premium-text-gradient">Macro Liquidity</span>
+        </h1>
+        <p class="text-slate-400 text-sm md:text-base max-w-2xl font-light mb-8 leading-relaxed">
+            Integrating algorithmic architecture, interbank order delivery mechanisms, and sovereign economic variables into a cohesive, high-frequency analytical standard.
+        </p>
+    </section>
+
+    <section id="tools" class="py-20 px-8 max-w-7xl mx-auto">
+        <div class="mb-12">
+            <span class="text-brand-emerald text-xs font-mono tracking-widest uppercase">// System Toolkit</span>
+            <h3 class="text-3xl md:text-4xl font-bold font-display text-white mt-1">THE OPERATIONAL ARSENAL</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="premium-card-base sharp-card card-cyan node-premium p-6 rounded-xl border-l-2 border-l-brand-cyan">
+                <span class="font-mono text-xs text-brand-cyan/40 block mb-2">NODE_01</span>
+                <h4 class="font-bold text-white text-sm mb-1">Fair Value Gaps</h4>
+                <p class="text-xs text-slate-400 font-light">Algorithmic pricing voids resulting from sharp volume deployment.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-emerald node-premium p-6 rounded-xl border-l-2 border-l-brand-emerald">
+                <span class="font-mono text-xs text-brand-emerald/40 block mb-2">NODE_02</span>
+                <h4 class="font-bold text-white text-sm mb-1">Liquidity Pools</h4>
+                <p class="text-xs text-slate-400 font-light">Concentrated brackets of resting stop-orders engineered by major desks.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-purple node-premium p-6 rounded-xl border-l-2 border-l-purple-500">
+                <span class="font-mono text-xs text-purple-500/40 block mb-2">NODE_03</span>
+                <h4 class="font-bold text-white text-sm mb-1">Order Blocks</h4>
+                <p class="text-xs text-slate-400 font-light">High-volume sovereign candles marking systemic distribution points.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-blue node-premium p-6 rounded-xl border-l-2 border-l-blue-500">
+                <span class="font-mono text-xs text-blue-500/40 block mb-2">NODE_04</span>
+                <h4 class="font-bold text-white text-sm mb-1">Volume Profiles</h4>
+                <p class="text-xs text-slate-400 font-light">Spatial distribution parameters detailing historical value clusters.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-orange node-premium p-6 rounded-xl border-l-2 border-l-yellow-500">
+                <span class="font-mono text-xs text-yellow-500/40 block mb-2">NODE_05</span>
+                <h4 class="font-bold text-white text-sm mb-1">Temporal Killzones</h4>
+                <p class="text-xs text-slate-400 font-light">Time-aligned operational segments matching central bank clearance cycles.</p>
+            </div>
+            
+            <div class="premium-card-base sharp-card card-orange node-premium p-6 rounded-xl border-l-2 border-l-orange-500">
+                <span class="font-mono text-xs text-orange-500/40 block mb-2">NODE_06</span>
+                <h4 class="font-bold text-white text-sm mb-1">ICT Core Concepts</h4>
+                <p class="text-xs text-slate-400 font-light">Foundational mechanics of institutional order flow, manipulation, and market maker profiles.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-cyan node-premium p-6 rounded-xl border-l-2 border-l-red-500">
+                <span class="font-mono text-xs text-red-500/40 block mb-2">NODE_07</span>
+                <h4 class="font-bold text-white text-sm mb-1">ICT 2022 Model</h4>
+                <p class="text-xs text-slate-400 font-light">Universal time-based setup leveraging liquidity purges into fair value gaps during specific macros.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-purple node-premium p-6 rounded-xl border-l-2 border-l-pink-500">
+                <span class="font-mono text-xs text-pink-500/40 block mb-2">NODE_08</span>
+                <h4 class="font-bold text-white text-sm mb-1">W/D Opening Range</h4>
+                <p class="text-xs text-slate-400 font-light">Weekly and Daily open prices dictating the Accumulation, Manipulation, and Distribution (AMD) cycles.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-emerald node-premium p-6 rounded-xl border-l-2 border-l-brand-cyan">
+                <span class="font-mono text-xs text-brand-cyan/40 block mb-2">NODE_09</span>
+                <h4 class="font-bold text-white text-sm mb-1">ICT OTE (Optimal Trade Entry)</h4>
+                <p class="text-xs text-slate-400 font-light">Precise fibonacci retracement zones (62% to 79%) for high-probability institutional entry targeting.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fibonacci" class="py-20 px-8 max-w-5xl mx-auto">
+        <div class="glass-panel shining-border rounded-2xl p-8 md:p-12 bg-gradient-to-br from-slate-950 via-black to-slate-900">
+            <h4 class="text-yellow-500 font-mono text-xs tracking-widest uppercase">// Sovereign Proportions</h4>
+            <h3 class="text-2xl md:text-4xl font-black font-display text-white mt-1 mb-6">THE GOLDEN PHI MYSTICISM</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                The Golden Ratio (1.618) and its inverse derivatives are ubiquitous in natural architecture—from the spiral of galaxies to human DNA. In financial markets, these proportions are not mere coincidences or arbitrary lines. They act as a mathematical self-fulfilling prophecy. 
+            </p>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Why does it work? Because collective human psychology scales fractally. Greed and fear follow predictable mathematical expansions. Furthermore, high-frequency institutional trading algorithms (IPDAs) are explicitly coded to recognize these fractal geometries. They engineer liquidity draws directly to the 0.618 and 0.705 nodes, where natural market equilibrium is restored before the next impulsive price wave is unleashed.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                <div class="premium-card-base sharp-card card-cyan bg-black/40 border border-white/5 p-4 rounded-xl font-mono text-center">
+                    <span class="text-[10px] text-slate-500 block">EQUILIBRIUM</span>
+                    <span class="text-lg font-bold text-white">0.500</span>
+                </div>
+                <div class="premium-card-base sharp-card card-orange bg-black/40 border-2 border-yellow-500/50 p-4 rounded-xl font-mono text-center shadow-[0_0_15px_rgba(234,179,8,0.15)]">
+                    <span class="text-[10px] text-yellow-500 block">GOLDEN RATIO</span>
+                    <span class="text-lg font-bold text-white">0.618</span>
+                </div>
+                <div class="premium-card-base sharp-card card-emerald bg-black/40 border-2 border-brand-emerald/50 p-4 rounded-xl font-mono text-center shadow-[0_0_15px_rgba(0,229,153,0.15)]">
+                    <span class="text-[10px] text-brand-emerald block">OPTIMAL ENTRY</span>
+                    <span class="text-lg font-bold text-white">0.705</span>
+                </div>
+                <div class="premium-card-base sharp-card card-cyan bg-black/40 border border-brand-cyan/20 p-4 rounded-xl font-mono text-center">
+                    <span class="text-[10px] text-brand-cyan block">MAX RETRACEMENT</span>
+                    <span class="text-lg font-bold text-white">0.790</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="indicators" class="py-20 px-4 max-w-7xl mx-auto border-t border-white/5">
+        <div class="mb-12 text-center">
+            <span class="text-purple-400 font-mono text-xs tracking-widest uppercase">// Technical Instrumentation</span>
+            <h3 class="text-3xl md:text-4xl font-bold font-display text-white mt-1">TOP 10 TRADINGVIEW INDICATORS</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            <div class="premium-card-base sharp-card card-cyan p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">1. RSI (Relative Strength Index)</h4>
+                <p class="text-xs text-slate-400">Measures the speed and change of price movements. Used to identify overbought (>70) or oversold (<30) conditions and divergences.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-emerald p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">2. MACD (Moving Avg Convergence Divergence)</h4>
+                <p class="text-xs text-slate-400">Trend-following momentum indicator showing the relationship between two moving averages. Used for identifying trend shifts and momentum bursts.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-purple p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">3. EMA (Exponential Moving Average)</h4>
+                <p class="text-xs text-slate-400">Places greater weight on recent price data. Excellent for riding trends and acting as dynamic support/resistance.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-blue p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">4. Volume Profile (Fixed Range)</h4>
+                <p class="text-xs text-slate-400">Displays trading activity over a specified time period at specified price levels. Used to find the Point of Control (POC) and value areas.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-orange p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">5. Fibonacci Retracement</h4>
+                <p class="text-xs text-slate-400">Draws horizontal lines indicating areas where support or resistance is likely to occur based on the Golden Ratio sequence.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-cyan p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">6. VWAP (Volume Weighted Average Price)</h4>
+                <p class="text-xs text-slate-400">The true average price a security has traded at throughout the day, based on both volume and price. Highly respected by institutions.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-emerald p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">7. Bollinger Bands</h4>
+                <p class="text-xs text-slate-400">A set of trendlines plotted two standard deviations away from a simple moving average. Visualizes market volatility and mean reversion limits.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-purple p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">8. Ichimoku Cloud</h4>
+                <p class="text-xs text-slate-400">All-in-one indicator that provides information about support/resistance, trend direction, and momentum at a single glance.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-blue p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">9. ATR (Average True Range)</h4>
+                <p class="text-xs text-slate-400">Measures market volatility by decomposing the entire range of an asset price for that period. Vital for setting stop-losses and position sizing.</p>
+            </div>
+            <div class="premium-card-base sharp-card card-orange p-5 rounded-xl border border-white/10 hover:bg-white/5 transition">
+                <h4 class="text-brand-cyan font-bold mb-1">10. Stochastic Oscillator</h4>
+                <p class="text-xs text-slate-400">Momentum indicator comparing a particular closing price to a range of its prices over a certain period. Great for ranging markets.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="terminal" class="py-20 px-4 max-w-[1400px] mx-auto border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div class="lg:col-span-2 glass-panel shining-border p-2 rounded-2xl h-[550px]">
+                <div id="tradingview_nas100_core" style="height:100%;width:100%"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+                <script type="text/javascript">
+                new TradingView.widget({
+                    "autosize": true, "symbol": "PEPPERSTONE:NAS100", "interval": "60", "timezone": "Etc/UTC",
+                    "theme": "dark", "style": "1", "locale": "en", "backgroundColor": "rgba(0,0,0,0)",
+                    "gridColor": "rgba(255, 255, 255, 0.02)", "container_id": "tradingview_nas100_core",
+                    "studies": ["MACD@tv-basicstudies"]
+                });
+                </script>
+            </div>
+            <div class="glass-panel shining-border p-2 rounded-2xl h-[550px]">
+                <div class="tradingview-widget-container" style="height:100%;width:100%">
+                    <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+                    { "colorTheme": "dark", "isTransparent": true, "width": "100%", "height": "100%", "locale": "en", "importanceFilter": "-1,0,1" }
+                    </script>
+                </div>
+            </div>
+        </div>
+        <div class="glass-panel shining-border p-4 rounded-2xl h-[400px]">
+            <div class="tradingview-widget-container" style="height:100%;width:100%">
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-cross-rates.js" async>
+                { "currencies": ["EUR","USD","JPY","GBP","CHF","AUD","CAD"],"isTransparent": true, "colorTheme": "dark", "width":"100%","height":"100%" }
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <section id="heatmap-section" class="py-20 px-4 max-w-[1400px] mx-auto border-t border-white/5">
+        <div class="mb-12">
+            <span class="text-brand-cyan font-mono text-xs tracking-widest uppercase">// Market Breadth Matrix</span>
+            <h3 class="text-3xl md:text-4xl font-bold font-display text-white mt-1">US EQUITIES HEATMAP</h3>
+        </div>
+        <div class="glass-panel shining-border p-2 rounded-2xl h-[650px] w-full">
+            <div class="tradingview-widget-container" style="height:100%;width:100%">
+                <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+                {
+                  "exchanges": [],
+                  "dataSource": "SPX500",
+                  "grouping": "sector",
+                  "blockSize": "market_cap_basic",
+                  "blockColor": "change",
+                  "locale": "en",
+                  "symbolUrl": "",
+                  "colorTheme": "dark",
+                  "hasTopBar": true,
+                  "isTransparent": true,
+                  "width": "100%",
+                  "height": "100%"
+                }
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <section id="economy-matrix" class="py-20 px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-brand-cyan font-mono text-xs tracking-widest uppercase">// Spatial Analytics & Capital Flow</span>
+            <h3 class="text-3xl md:text-4xl font-bold font-display text-white mt-1">SOVEREIGN MACRO GEOMETRY</h3>
+            <p class="text-xs text-slate-400 mt-2 font-mono">DRAG TO ROTATE INTERACTIVE GLOBE</p>
+        </div>
+
+        <div class="glass-panel shining-border p-2 rounded-2xl border border-white/5 relative mb-12 overflow-hidden shadow-[0_0_40px_rgba(0,210,255,0.1)]">
+            <div id="globeViz" class="w-full h-[550px] md:h-[650px] rounded-xl bg-black/40 cursor-grab active:cursor-grabbing"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+            <div class="glass-panel shining-border p-6 rounded-xl">
+                <span class="text-xs font-mono text-brand-emerald tracking-wider uppercase block mb-4">// GDP Scaler Curve</span>
+                <div class="h-[320px] relative w-full">
+                    <canvas id="chartGdpSpline"></canvas>
+                </div>
+            </div>
+            <div class="glass-panel shining-border p-6 rounded-xl">
+                <span class="text-xs font-mono text-brand-cyan tracking-wider uppercase block mb-4">// Core Inflation & Tax Vector</span>
+                <div class="h-[320px] relative w-full">
+                    <canvas id="chartTaxBar"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparison-grid" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="mb-12 text-center">
+            <span class="text-purple-400 font-mono text-xs tracking-widest uppercase">// Quantitative Cross Comparison</span>
+            <h3 class="text-3xl md:text-4xl font-bold font-display text-white mt-1">SOVEREIGN STRUCTURAL MATRIX</h3>
+        </div>
+
+        <div class="glass-panel shining-border rounded-xl overflow-hidden border border-white/5 h-[600px] overflow-y-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 z-10 glass-panel">
+                    <tr class="border-b border-white/10 text-slate-400 font-mono bg-[#03060f] uppercase font-bold tracking-wider">
+                        <th class="p-4">Sovereign State</th>
+                        <th class="p-4">Economic Scale (GDP)</th>
+                        <th class="p-4">Dominant Focus</th>
+                        <th class="p-4">Corporate & Capital Tax</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-slate-300 font-light">
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">United States</td>
+                        <td class="p-4 font-mono text-brand-cyan">$26.9T // Stable Growth</td>
+                        <td class="p-4">Tech, Shale Petroleum, Finance</td>
+                        <td class="p-4 font-mono text-red-400">21% Federal Corp Tax</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">China</td>
+                        <td class="p-4 font-mono text-brand-emerald">$19.3T // State Directed</td>
+                        <td class="p-4">Manufacturing, Rare Earths</td>
+                        <td class="p-4 font-mono text-red-400">25% Standard Capital Tax</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">Germany</td>
+                        <td class="p-4 font-mono text-brand-cyan">$4.3T // European Core</td>
+                        <td class="p-4">Automotive, Industrial Tech</td>
+                        <td class="p-4 font-mono text-red-400">~15% Corp Tax + Surcharges</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">Japan</td>
+                        <td class="p-4 font-mono text-brand-cyan">$4.2T // Developed Layer</td>
+                        <td class="p-4">Robotics, Electronics, Auto</td>
+                        <td class="p-4 font-mono text-red-400">~30.6% Effective Tax</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">India</td>
+                        <td class="p-4 font-mono text-brand-emerald">$3.7T // High Acceleration</td>
+                        <td class="p-4">IT Services, Pharmaceuticals</td>
+                        <td class="p-4 font-mono text-red-400">22% Expansion Bracket</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">Singapore</td>
+                        <td class="p-4 font-mono text-brand-emerald">$470B // Elite Hub</td>
+                        <td class="p-4">Maritime Channels, Finance</td>
+                        <td class="p-4 font-mono text-brand-emerald">17% Corporate Cap</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors">
+                        <td class="p-4 text-white font-semibold">Nepal</td>
+                        <td class="p-4 font-mono text-yellow-500">$42B // Developing Array</td>
+                        <td class="p-4">Hydropower, Tourism, Remittance</td>
+                        <td class="p-4 font-mono text-red-400">25% Banking Cap</td>
+                    </tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">United Kingdom</td><td class="p-4 font-mono text-brand-cyan">$3.1T // Financial Core</td><td class="p-4">Banking, Pharmaceuticals</td><td class="p-4 font-mono text-red-400">25% Corp Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">France</td><td class="p-4 font-mono text-brand-cyan">$2.9T // Euro Hub</td><td class="p-4">Aerospace, Luxury, Nuclear</td><td class="p-4 font-mono text-red-400">25% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Italy</td><td class="p-4 font-mono text-brand-cyan">$2.1T // Southern EU</td><td class="p-4">Manufacturing, Tourism</td><td class="p-4 font-mono text-red-400">24% IRES</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Brazil</td><td class="p-4 font-mono text-brand-emerald">$2.1T // Emerging LatAm</td><td class="p-4">Agriculture, Iron Ore</td><td class="p-4 font-mono text-red-400">34% Effective Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Canada</td><td class="p-4 font-mono text-brand-cyan">$2.1T // NAFTA Node</td><td class="p-4">Oil/Gas, Mining, Timber</td><td class="p-4 font-mono text-red-400">15% Federal Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Russia</td><td class="p-4 font-mono text-yellow-500">$1.9T // Restricted Zone</td><td class="p-4">Natural Gas, Oil, Metals</td><td class="p-4 font-mono text-red-400">20% Corp Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">South Korea</td><td class="p-4 font-mono text-brand-cyan">$1.7T // Tech Matrix</td><td class="p-4">Semiconductors, Auto</td><td class="p-4 font-mono text-red-400">24% Corp Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Australia</td><td class="p-4 font-mono text-brand-cyan">$1.7T // Oceania Core</td><td class="p-4">Iron Ore, Coal, Gold</td><td class="p-4 font-mono text-red-400">30% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Mexico</td><td class="p-4 font-mono text-brand-emerald">$1.4T // Nearshoring Hub</td><td class="p-4">Manufacturing, Auto</td><td class="p-4 font-mono text-red-400">30% Corp Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Indonesia</td><td class="p-4 font-mono text-brand-emerald">$1.3T // ASEAN Giant</td><td class="p-4">Coal, Palm Oil, Nickel</td><td class="p-4 font-mono text-red-400">22% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Netherlands</td><td class="p-4 font-mono text-brand-cyan">$1.0T // EU Port Hub</td><td class="p-4">Logistics, Tech, Ag</td><td class="p-4 font-mono text-red-400">25.8% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Saudi Arabia</td><td class="p-4 font-mono text-brand-emerald">$1.0T // MENA Energy</td><td class="p-4">Petroleum, Gas</td><td class="p-4 font-mono text-red-400">20% Corporate Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Turkey</td><td class="p-4 font-mono text-yellow-500">$900B // Transcon Node</td><td class="p-4">Textiles, Auto, Ag</td><td class="p-4 font-mono text-red-400">25% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Switzerland</td><td class="p-4 font-mono text-brand-cyan">$820B // Neutral Vault</td><td class="p-4">Finance, Pharma, Gold</td><td class="p-4 font-mono text-brand-emerald">14.7% Avg Effective</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Taiwan</td><td class="p-4 font-mono text-brand-emerald">$760B // Silicon Shield</td><td class="p-4">Advanced Semiconductors</td><td class="p-4 font-mono text-red-400">20% Corp Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Poland</td><td class="p-4 font-mono text-brand-emerald">$680B // Eastern EU Hub</td><td class="p-4">Manufacturing, IT</td><td class="p-4 font-mono text-red-400">19% CIT</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Argentina</td><td class="p-4 font-mono text-yellow-500">$630B // LatAm Volatility</td><td class="p-4">Agriculture, Lithium</td><td class="p-4 font-mono text-red-400">35% Corporate Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Belgium</td><td class="p-4 font-mono text-brand-cyan">$580B // EU Admin Center</td><td class="p-4">Chemicals, Diamonds</td><td class="p-4 font-mono text-red-400">25% CIT</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Sweden</td><td class="p-4 font-mono text-brand-cyan">$580B // Nordic Tech</td><td class="p-4">Timber, Hydropower, Tech</td><td class="p-4 font-mono text-red-400">20.6% Standard Tax</td></tr>
+                    <tr class="hover:bg-white/5 transition-colors"><td class="p-4 text-white font-semibold">Thailand</td><td class="p-4 font-mono text-brand-emerald">$500B // ASEAN Supply</td><td class="p-4">Auto Parts, Tourism, Ag</td><td class="p-4 font-mono text-red-400">20% Standard Tax</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-16 px-8 max-w-7xl mx-auto border-t border-white/5 bg-black/20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs font-light">
+            <div class="premium-card-base sharp-card card-cyan glass-panel p-6 rounded-xl border">
+                <span class="text-brand-cyan font-mono block mb-2 font-bold uppercase">// IPDA DATA CONTROLS</span>
+                <p class="text-slate-400 leading-relaxed">
+                    Sovereign monetary pools are monitored and priced via algorithmic standard distribution structures. Regional central bank policies dictate daily liquidity draws, creating specific macro windows for time-price analysis.
+                </p>
+            </div>
+            <div class="premium-card-base sharp-card card-emerald glass-panel p-6 rounded-xl border">
+                <span class="text-brand-emerald font-mono block mb-2 font-bold uppercase">// SYSTEMIC RESOURCE ALIGNMENT</span>
+                <p class="text-slate-400 leading-relaxed">
+                    Natural resource dominance directly affects national trade balance arrays. Commodity-backed fiat allocations demonstrate clear correlation trends during critical settlement hours.
+                </p>
+            </div>
+            <div class="premium-card-base sharp-card card-purple glass-panel p-6 rounded-xl border">
+                <span class="text-purple-400 font-mono block mb-2 font-bold uppercase">// TAX INTEGRITY CRITERIA</span>
+                <p class="text-slate-400 leading-relaxed">
+                    Corporate tax rates and cross-border adjustments regulate capital flow across networks. Quantitative models incorporate real-time tariff announcements to adjust market direction targets.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-[#03060f]/95 backdrop-blur-2xl pt-16 pb-12 px-8 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 pb-12 border-b border-white/5">
+                <div class="space-y-4">
+                    <span class="font-display font-bold text-white text-base tracking-widest block">STHASAMIR <span class="text-brand-cyan">DEEPINT</span></span>
+                    <p class="leading-relaxed">
+                        Accredited Quantitative Training Infrastructure. High-Risk Asset Exposure Notice: Financial markets carry significant risk. Automated execution setups and time models are strictly educational frameworks.
+                    </p>
+                    <p class="text-brand-emerald font-mono text-[11px]">
+                        <i class="fa-solid fa-building-columns mr-2"></i> Operational Headquarters // Kathmandu, Nepal
+                    </p>
+                </div>
+                <div class="lg:col-span-2 space-y-4">
+                    <span class="font-mono text-white text-xs uppercase tracking-widest block font-bold">// PROPRIETARY DATA INTEL & ENFORCEMENT NOTICE</span>
+                    <p class="leading-relaxed text-[11px] text-slate-400">
+                        All materials, including but not limited to the **Quantum Timing Theories**, IPDA Delivery Vectors, and specific Fibonacci matrix configurations displayed on this interface, represent proprietary algorithms. Digital extraction, automated scraping, content duplication, or reverse-engineering of these mathematical concepts is strictly prohibited by intellectual property statutes.
+                    </p>
+                    <p class="leading-relaxed text-[11px] text-slate-400">
+                        System access implies binding consent to local regulatory guidelines. Unauthorized strategy distribution will prompt immediate access termination and legal enforcement processes across sovereign operational gateways.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest font-mono">
+                <div class="flex flex-wrap gap-6 justify-center md:justify-start">
+                    <a href="#" class="hover:text-white transition-colors">Risk Disclaimer Matrix</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">Intellectual Property Framework</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">Data Security Governance</a>
+                </div>
+                <div class="text-center md:text-right text-slate-400 font-bold">
+                    &copy; 2026 Samir Shrestha. Sovereign Encryption Safeguards Applied.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ----------------------------------------------------
+           1. KINETIC PARALLAX CONTROL SYSTEM
+        ---------------------------------------------------- */
+        window.addEventListener('scroll', () => {
+            const yOffset = window.scrollY;
+            
+            const scrollCompass = document.getElementById('scrolling-compass');
+            if (scrollCompass) {
+                scrollCompass.style.transform = `rotate(${yOffset * 0.04}deg) translateY(${yOffset * 0.02}px)`;
+            }
+
+            const lensL = document.getElementById('telescope-lens-L');
+            const lensR = document.getElementById('telescope-lens-R');
+            if (lensL && lensR) {
+                const shiftFactor = Math.min(yOffset * 0.25, window.innerWidth * 0.2);
+                lensL.style.transform = `translateX(${-shiftFactor}px) rotate(${-yOffset * 0.02}deg)`;
+                lensR.style.transform = `translateX(${shiftFactor}px) rotate(${yOffset * 0.02}deg)`;
+                
+                const opacityVector = Math.max(0.1, 1 - (yOffset * 0.0015));
+                lensL.style.opacity = opacityVector;
+                lensR.style.opacity = opacityVector;
+            }
+        });
+
+        /* ----------------------------------------------------
+           2. SOVEREIGN 3D GLOBE (27 NODES & DYNAMIC ARCS)
+        ---------------------------------------------------- */
+        const structuralMacroData = [
+            // Original 7
+            { id: "US", lat: 37.0902, lng: -95.7129, name: "United States", size: 1.3, color: "#00d2ff", gdp: "$26.9T", infl: "2.4%", corps: "Apple, Microsoft, Finance" },
+            { id: "CN", lat: 35.8617, lng: 104.1954, name: "China", size: 1.1, color: "#00E599", gdp: "$19.3T", infl: "1.2%", corps: "Tencent, Alibaba" },
+            { id: "DE", lat: 51.1657, lng: 10.4515, name: "Germany", size: 0.7, color: "#3b82f6", gdp: "$4.3T", infl: "2.1%", corps: "SAP, Siemens" },
+            { id: "JP", lat: 36.2048, lng: 138.2529, name: "Japan", size: 0.7, color: "#ef4444", gdp: "$4.2T", infl: "2.5%", corps: "Toyota, Sony" },
+            { id: "IN", lat: 20.5937, lng: 78.9629, name: "India", size: 0.65, color: "#8b5cf6", gdp: "$3.7T", infl: "4.8%", corps: "Reliance, TCS" },
+            { id: "SG", lat: 1.3521, lng: 103.8198, name: "Singapore", size: 0.45, color: "#00E599", gdp: "$470B", infl: "2.8%", corps: "DBS Bank" },
+            { id: "NP", lat: 28.3949, lng: 84.1240, name: "Nepal", size: 0.4, color: "#f59e0b", gdp: "$42B", infl: "5.4%", corps: "Ncell, eSewa" },
+            // 20 Added Nodes
+            { id: "UK", lat: 55.3781, lng: -3.4360, name: "United Kingdom", size: 0.65, color: "#00d2ff", gdp: "$3.1T", infl: "3.2%", corps: "HSBC, AstraZeneca" },
+            { id: "FR", lat: 46.2276, lng: 2.2137, name: "France", size: 0.65, color: "#3b82f6", gdp: "$2.9T", infl: "2.9%", corps: "LVMH, TotalEnergies" },
+            { id: "IT", lat: 41.8719, lng: 12.5674, name: "Italy", size: 0.6, color: "#00E599", gdp: "$2.1T", infl: "1.8%", corps: "Enel, Ferrari" },
+            { id: "BR", lat: -14.2350, lng: -51.9253, name: "Brazil", size: 0.6, color: "#00E599", gdp: "$2.1T", infl: "4.5%", corps: "Petrobras, Vale" },
+            { id: "CA", lat: 56.1304, lng: -106.3468, name: "Canada", size: 0.6, color: "#00d2ff", gdp: "$2.1T", infl: "2.8%", corps: "RBC, Shopify" },
+            { id: "RU", lat: 61.5240, lng: 105.3188, name: "Russia", size: 0.55, color: "#f59e0b", gdp: "$1.9T", infl: "7.5%", corps: "Gazprom, Sberbank" },
+            { id: "KR", lat: 35.9078, lng: 127.7669, name: "South Korea", size: 0.55, color: "#00d2ff", gdp: "$1.7T", infl: "3.1%", corps: "Samsung, Hyundai" },
+            { id: "AU", lat: -25.2744, lng: 133.7751, name: "Australia", size: 0.55, color: "#3b82f6", gdp: "$1.7T", infl: "4.1%", corps: "BHP, Commonwealth Bank" },
+            { id: "MX", lat: 23.6345, lng: -102.5528, name: "Mexico", size: 0.5, color: "#00E599", gdp: "$1.4T", infl: "4.4%", corps: "America Movil, Walmex" },
+            { id: "ID", lat: -0.7893, lng: 113.9213, name: "Indonesia", size: 0.5, color: "#00E599", gdp: "$1.3T", infl: "2.5%", corps: "BCA, Telkom" },
+            { id: "NL", lat: 52.1326, lng: 5.2913, name: "Netherlands", size: 0.45, color: "#00d2ff", gdp: "$1.0T", infl: "2.8%", corps: "ASML, Shell" },
+            { id: "SA", lat: 23.8859, lng: 45.0792, name: "Saudi Arabia", size: 0.45, color: "#00E599", gdp: "$1.0T", infl: "1.6%", corps: "Saudi Aramco, SABIC" },
+            { id: "TR", lat: 38.9637, lng: 35.2433, name: "Turkey", size: 0.45, color: "#f59e0b", gdp: "$900B", infl: "60%+", corps: "Koc Holding, THY" },
+            { id: "CH", lat: 46.8182, lng: 8.2275, name: "Switzerland", size: 0.45, color: "#00d2ff", gdp: "$820B", infl: "1.3%", corps: "Nestle, Novartis" },
+            { id: "TW", lat: 23.6978, lng: 120.9605, name: "Taiwan", size: 0.45, color: "#00E599", gdp: "$760B", infl: "2.1%", corps: "TSMC, Foxconn" },
+            { id: "PL", lat: 51.9194, lng: 19.1451, name: "Poland", size: 0.4, color: "#3b82f6", gdp: "$680B", infl: "5.1%", corps: "Orlen, PKO Bank" },
+            { id: "AR", lat: -38.4161, lng: -63.6167, name: "Argentina", size: 0.4, color: "#f59e0b", gdp: "$630B", infl: "250%+", corps: "MercadoLibre, YPF" },
+            { id: "BE", lat: 50.5039, lng: 4.4699, name: "Belgium", size: 0.4, color: "#00d2ff", gdp: "$580B", infl: "3.2%", corps: "AB InBev, KBC" },
+            { id: "SE", lat: 60.1282, lng: 18.6435, name: "Sweden", size: 0.4, color: "#00d2ff", gdp: "$580B", infl: "3.5%", corps: "Ericsson, Volvo" },
+            { id: "TH", lat: 15.8700, lng: 100.9925, name: "Thailand", size: 0.4, color: "#00E599", gdp: "$500B", infl: "0.5%", corps: "PTT, CP All" }
+        ];
+
+        // Animated Capital Flow Arcs Generation
+        const arcRoutes = [];
+        // Helper to generate a random connection
+        const getRandomNode = () => structuralMacroData[Math.floor(Math.random() * structuralMacroData.length)];
+        
+        for (let i = 0; i < 45; i++) {
+            const startNode = getRandomNode();
+            let endNode = getRandomNode();
+            while (startNode.id === endNode.id) endNode = getRandomNode();
+            
+            arcRoutes.push({
+                startLat: startNode.lat, startLng: startNode.lng,
+                endLat: endNode.lat, endLng: endNode.lng,
+                color: [startNode.color, endNode.color]
+            });
+        }
+
+        const targetGeo = document.getElementById('globeViz');
+        if (targetGeo) {
+            const macroGlobe = Globe()(targetGeo)
+                .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+                .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+                .backgroundColor('rgba(0,0,0,0)')
+                .width(targetGeo.clientWidth)
+                .height(targetGeo.clientHeight)
+                // Nodes
+                .pointsData(structuralMacroData)
+                .pointLat('lat')
+                .pointLng('lng')
+                .pointColor('color')
+                .pointAltitude(d => d.size * 0.12)
+                .pointRadius(d => d.size * 1.8)
+                .pointResolution(32)
+                .pointLabel(d => `
+                    <div class="scene-tooltip min-w-[250px]">
+                        <div class="text-[9px] text-brand-cyan font-mono tracking-widest uppercase mb-1">// COOR_NODE_MAPPED</div>
+                        <h4 class="text-xl font-bold text-white font-display border-b border-white/10 pb-2">${d.name}</h4>
+                        <div class="space-y-1.5 my-3 font-mono text-[11px]">
+                            <div class="flex justify-between"><span class="text-slate-400">GDP:</span><span class="text-brand-emerald font-bold">${d.gdp}</span></div>
+                            <div class="flex justify-between"><span class="text-slate-400">Inflation:</span><span class="text-red-400">${d.infl}</span></div>
+                            <div class="text-[9px] text-slate-500 uppercase mt-2">Core Sectors/Corps:</div>
+                            <div class="text-white">${d.corps}</div>
+                        </div>
+                    </div>
+                `)
+                // Upgraded Dynamic Arcs (Thinner, Growing/Moving)
+                .arcsData(arcRoutes)
+                .arcColor('color')
+                .arcDashLength(0.8)       // Longer dashes to look like laser streaks
+                .arcDashGap(3)            // Larger gap so it looks like it's traveling
+                .arcDashInitialGap(() => Math.random() * 5)
+                .arcDashAnimateTime(2500) // Travel speed
+                .arcStroke(0.3)           // Thinner line thickness
+                .arcAltitudeAutoScale(0.4);
+
+            macroGlobe.controls().autoRotate = true;
+            macroGlobe.controls().autoRotateSpeed = 0.8;
+            macroGlobe.controls().enableZoom = true; // Allow user interaction and drag
+            
+            // Initial positioning
+            macroGlobe.camera().position.set(0, 0, 240);
+
+            window.addEventListener('resize', () => {
+                macroGlobe.width(targetGeo.clientWidth);
+                macroGlobe.height(targetGeo.clientHeight);
+            });
+        }
+
+        /* ----------------------------------------------------
+           3. PREMIUM MACROECONOMIC DIAGRAM CODES (CHART.JS)
+        ---------------------------------------------------- */
+        const ctxSpline = document.getElementById('chartGdpSpline');
+        if (ctxSpline) {
+            new Chart(ctxSpline.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['US', 'CN', 'DE', 'JP', 'IN', 'UK', 'FR', 'BR', 'CA', 'KR'], // Sample 10
+                    datasets: [{
+                        label: 'Sovereign Scale Value ($ Trillions)',
+                        data: [26.9, 19.3, 4.3, 4.2, 3.7, 3.1, 2.9, 2.1, 2.1, 1.7],
+                        borderColor: '#00E599',
+                        borderWidth: 2,
+                        backgroundColor: 'rgba(0, 229, 153, 0.05)',
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#00d2ff',
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { family: 'Fira Code' } } },
+                        x: { grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Fira Code' } } }
+                    }
+                }
+            });
+        }
+
+        const ctxBar = document.getElementById('chartTaxBar');
+        if (ctxBar) {
+            new Chart(ctxBar.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['US', 'CN', 'DE', 'JP', 'IN', 'SG', 'NP', 'UK', 'FR', 'ID'], // Sample 10
+                    datasets: [{
+                        label: 'Standard Corp Tax (%)',
+                        data: [21, 25, 15, 30.6, 22, 17, 25, 25, 25, 22],
+                        backgroundColor: 'rgba(0, 210, 255, 0.35)',
+                        borderColor: '#00d2ff',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#64748b', font: { family: 'Fira Code' } } },
+                        x: { grid: { display: false }, ticks: { color: '#64748b', font: { family: 'Fira Code' } } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
